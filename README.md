@@ -4,7 +4,7 @@
 
 When you die, DeathCam lets you fly around the spot where it happened, shows exactly what you lost, and can even give you a temporary extra life to go and get your things back.
 
-> **Version:** 1.13.165 · **Minecraft:** 26.2 · **Loader:** Fabric 0.19.5+ · **Fabric API:** 0.160.0+26.2 · **Java:** 25 · **License:** MIT
+> **Version:** 1.13.207 · **Minecraft:** 26.2 · **Loader:** Fabric 0.19.5+ · **Fabric API:** 0.160.0+26.2 · **Java:** 25 · **License:** MIT
 
 **It is client-side only.** Nothing is installed on the server, other players cannot see it, and it gives you no real advantage: everything described below happens on your own screen.
 
@@ -37,16 +37,11 @@ DeathCam has three modes, each building on the one before. You never have to use
 
 You stay dead on the server the whole time. When you press the return key you land on the normal death screen and respawn as usual.
 
-**Words used in this guide**
-- *Client-side*: it only exists on your computer. The server never hears about it.
-- *Ghost*: your see-through stand-in body while you are reanimated.
-- *Vanilla*: how the unmodded game behaves. The mod copies vanilla's rules wherever it can.
-
 ---
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) **0.19.5 or newer** for Minecraft **26.2**.
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer for Minecraft 26.2.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 26.2 (0.160.0+26.2 or newer).
 3. Put `deathcam-<version>.jar` and the Fabric API jar into your `.minecraft/mods` folder.
 4. Start the game with the Fabric profile. Java 25 is required.
@@ -54,13 +49,13 @@ You stay dead on the server the whole time. When you press the return key you la
 ## Quick start
 
 1. Die in any world (singleplayer or multiplayer).
-2. On the death screen click **Freecam**, then fly around with `W` `A` `S` `D`.
+2. On the death screen click "Freecam", then fly around with `W` `A` `S` `D`.
 3. Press `F10` to open the DeathCam menu.
-   - Click **Walk as a ghost** to walk around on foot.
-   - Click **Rematch: fight your killer** to fight a copy of whoever (or whatever) hurt you in your last 10 seconds. It is greyed out when nothing hurt you (a fall, lava, the void...).
+   - Click "Walk as a ghost" to walk around on foot.
+   - Click "Rematch: fight your killer" to fight a copy of whoever (or whatever) hurt you in your last 10 seconds. It is greyed out when nothing hurt you (a fall, lava, the void...).
 4. Press `E` at any time to go back to the death screen and respawn normally.
 
-Tip: switch on **Death marker** in the menu to get a red beam that points to your body from anywhere.
+Tip: switch on "Death marker" in the menu to get a red beam that points to your body from anywhere.
 
 ## Controls
 
@@ -74,7 +69,7 @@ Tip: switch on **Death marker** in the menu to get a red beam that points to you
 | Right click | Place, use or throw the item in your hand (Second Chance) |
 | `Q` / `Ctrl+Q` | Drop one item / the whole stack (Second Chance) |
 | `F10` | Open or close the DeathCam menu (while in freecam) |
-| `F12` | Open or close the **Lost items** screen |
+| `F12` | Open or close the "Lost items" screen |
 | `E` | Return to the death screen (default; rebindable) |
 | `F5` | Third person, to see your ghost body |
 
@@ -92,11 +87,11 @@ The menu, lost-items and return keys can be changed in the menu. All DeathCam ke
 - You can only see chunks the server has already sent. The mod cannot load more.
 
 ### Spectating other players
-In freecam, open the F10 menu, pick a player from the **Spectate** dropdown list (everyone loaded near you) and press the button. You then see the world through that player's eyes and follow them wherever they go. Press the button again (it reads "Stop spectating") to return to freecam.
+In freecam, open the F10 menu, pick a player from the "Spectate" dropdown list (everyone loaded near you) and press the button. You then see the world through that player's eyes and follow them wherever they go. Press the button again (it reads "Stop spectating") to return to freecam.
 
 - **Switching players:** arrows on either side of the hotbar show the keys (`[` previous, `]` next, rebindable) that jump to the previous or next nearby player.
 - **Their hand:** the first-person arm uses their skin, holds their item and plays their animations: swings, placing blocks and end crystals (the hand dips like in vanilla), throwing XP bottles, switching items, eating, drinking and drawing a bow. Only the main hand animates.
-- **Their hotbar:** the vanilla hotbar shows a **guess**. The server only tells your client what is in their hands, so the mod remembers every item it sees any nearby player hold, all the time while you play (alive or dead), and places it in a slot. By the time you spectate someone, their bar is already filled in from what you watched them use. Treat it as a hint, not as fact.
+- **Their hotbar:** the vanilla hotbar shows a guess. The server only tells your client what is in their hands, so the mod remembers every item it sees any nearby player hold, all the time while you play (alive or dead), and places it in a slot. By the time you spectate someone, their bar is already filled in from what you watched them use. Treat it as a hint, not as fact.
 - Their hearts are drawn above the hotbar like vanilla's (including extra rows and golden absorption hearts) and are real. Hunger and XP are not known to your client, so those show defaults.
 - Freelook-style camera mods work while spectating, so you can look around them.
 - Stopping and starting again is safe: the hidden freecam body follows them and leaving continues from their position and view.
@@ -108,20 +103,20 @@ In freecam, open the F10 menu, pick a player from the **Spectate** dropdown list
 - **Block drops:** the tool matters. Silk Touch drops the block itself (and shears do for leaves), Fortune multiplies ore drops, leaves drop saplings, sticks and apples, gravel drops flint, and Efficiency and Aqua Affinity change how fast you mine.
 
 ### Death coordinates
-The death screen has a **Copy coords** button (puts `X Y Z (dimension)` on the clipboard). There is also an unbound **Copy Death Coordinates** key in Controls that works any time after a death.
+The death screen has a "Copy coords" button (puts `X Y Z (dimension)` on the clipboard). There is also an unbound "Copy Death Coordinates" key in Controls that works any time after a death.
 
 ### Clips
-Clips are experimental and off by default. Switch **Clipping** on in the F10 menu (the first time, a red warning says there is a high chance of crashing).
+Clips are experimental and off by default. Switch "Clipping" on in the F10 menu (the first time, a red warning says there is a high chance of crashing).
 
-- With Clipping on, DeathCam records the game picture while you play, in a normal game and in Second Chance, and keeps the last N seconds (**Clip length** in the menu, 15 to 300 seconds, default 60).
+- With Clipping on, DeathCam records the game picture while you play, in a normal game and in Second Chance, and keeps the last N seconds ("Clip length" in the menu, 15 to 300 seconds, default 60).
 - Clips are always full window size at 60 fps ("smooth"). If the game or capture gets slow, recording automatically captures less often (or a little smaller) so it does not add lag; playback stays at real speed.
 - Every death saves the clip automatically ("Clip saved" top right). It ends just after the death screen appears. There is no key to press.
 - Clips go to `deathcam-clips/` as MJPEG `.avi` files (VLC and most players open them). No sound.
-- **Clips** in the F10 menu lists them, newest first. Click one to watch it in the game: Space pauses, arrow keys jump 5 seconds, and you can click or drag the white bar to jump anywhere. The in-game picture is a preview; **Open in player** plays the file in your video player at full quality.
-- **Select** (top right of the Clips list) switches to selecting: click clips to tick them, use **Select all** / **Select none**, then **Delete (N)** removes all the ticked clips after one "are you sure" question. **Done** leaves selecting.
-- The toolbar has **Delete** (asks "are you sure"), **Rename**, **Share** and **Trim**.
-  - **Share**: **Save to files** and **Copy path** (copies the clip's file path). The mod makes no network connections and runs no external programs.
-  - **Trim**: move to a frame and press **Set start** / **Set end** (the kept part shows in yellow on the bar), then **Save trimmed copy**. The original is kept, and the copy is cut without re-encoding, so no quality is lost.
+- "Clips" in the F10 menu lists them, newest first. Click one to watch it in the game: Space pauses, arrow keys jump 5 seconds, and you can click or drag the white bar to jump anywhere. The in-game picture is a preview; open the file from `deathcam-clips/` in your video player for full quality.
+- "Select" (top right of the Clips list) switches to selecting: click clips to tick them, use "Select all" / "Select none", then "Delete (N)" removes all the ticked clips after one "are you sure" question. "Done" leaves selecting.
+- The toolbar has "Delete" (asks "are you sure"), "Rename", "Share" and "Trim".
+  - **Share**: "Save to files" and "Copy path" (copies the clip's file path). The mod makes no network connections and runs no external programs.
+  - **Trim**: move to a frame and press "Set start" / "Set end" (the kept part shows in yellow on the bar), then "Save trimmed copy". The original is kept, and the copy is cut without re-encoding, so no quality is lost.
 - If a death does not produce a clip, "Clip failed: ..." shows in red and the reason is in `deathcam-clips/clip-log.txt`.
 - Recording uses some CPU and up to about 450 MB of memory while Clipping is on. If a game update breaks screen capture, clipping turns itself off.
 
@@ -132,23 +127,25 @@ Clips are experimental and off by default. Switch **Clipping** on in the F10 men
 
 ### Lost items
 - While you are alive the mod keeps a record of your inventory and XP.
-- After you die (the items still drop as normal) open **Lost items** from the death screen, with `F12`, or from the menu to see exactly what you were carrying.
+- After you die (the items still drop as normal) open "Lost items" from the death screen, with `F12`, or from the menu to see exactly what you were carrying.
 - The record lasts until your next death or until you leave the world.
 
 ### Reanimate
-Click **Reanimate** in the menu and your camera becomes a ghost body that walks on the ground. You stay dead on the server.
+Click "Reanimate" in the menu and your camera becomes a ghost body that walks on the ground. You stay dead on the server.
 
 - Vanilla-style movement: walking, sprinting, jumping, step-up on slabs and stairs, swimming (sprint forward to swim where you look), and hopping out of water.
-- **Crouching** with `Shift`: lowered pose and camera, slower speed, no ledge falls, and a 1.5-block hitbox so you can squeeze through low gaps.
+- Crouching with `Shift`: lowered pose and camera, slower speed, no ledge falls, and a 1.5-block hitbox so you can squeeze through low gaps.
 - Press `F5` to see your ghost: a red-outlined copy of your real skin with walking, swimming, crouching and swinging animations.
 - Air is simulated, so the bubble bar drains and refills while you swim. This costs nothing unless Second Chance is on.
 
 ### Rematch (Second Chance)
-Click **Rematch** and you get a client-side extra life with ten hearts, and a copy of whatever hurt you in your last 10 seconds (up to three of them) appears and fights you. Everything below is the extra life that makes the fight possible.
+Inside "Extras" there are two buttons for it: "Second Chance" starts just the extra life described below (no copy fights you, so it works even when nothing killed you), and "Rematch" starts it together with a fight.
+
+Click "Rematch" and you get a client-side extra life with ten hearts, and a copy of whatever hurt you in your last 10 seconds (up to three of them) appears and fights you. Everything below is the extra life that makes the fight possible.
 
 **Your gear comes back, locally.** A copy of your lost items appears in your hotbar and hands, and your lost XP fills the XP bar. Your real inventory is restored when Second Chance ends. Hotbar, bubbles and XP bar are vanilla's own.
 
-**You can be hurt by almost everything** and the damage follows vanilla rules, including difficulty scaling and a short invulnerability window after each hit:
+You can be hurt by almost everything and the damage follows vanilla rules, including difficulty scaling and a short invulnerability window after each hit:
 - Falls, drowning, starvation, burning (fire and lava keep burning you after you leave them), and the void.
 - Melee hits (damage is rebuilt from the attacker's weapon, so a diamond sword hurts far more than a fist), arrows and other projectiles.
 - Explosions (end crystals, TNT, creepers, fireballs, beds) with vanilla's distance falloff and body-wide shielding: a crystal sitting on a platform above you hurts much less.
@@ -157,14 +154,14 @@ Click **Rematch** and you get a client-side extra life with ten hearts, and a co
 
 **Hunger follows vanilla's rules:** sprinting, swimming, jumping and taking damage cost exhaustion; saturation drains before food; you cannot sprint at 6 food or less; you regenerate when well fed and starve at zero (limited by difficulty).
 
-**When the hearts run out** you get a vanilla death message in your own chat (for example "<you> was blown up by <player>", "<you> was slain by Zombie" or "<you> hit the ground too hard"), visible only to you, and you are returned to the death screen, now titled **"You died, again."** A totem of undying in your hand saves you once.
+When the hearts run out you get a vanilla death message in your own chat (for example "<you> was blown up by <player>", "<you> was slain by Zombie" or "<you> hit the ground too hard"), visible only to you, and you are returned to the death screen, now titled "You died, again." A totem of undying in your hand saves you once.
 
 #### Using items in Second Chance
 All of this happens only on your screen:
 
 | Item | What it does |
 | --- | --- |
-| Blocks | Place with right click, mine by holding left click (vanilla break times). Changes stay if the server redraws the area |
+| Blocks | Place with right click, mine by holding left click (vanilla break times). Placing on top of the highest block shows vanilla's "Height limit for building" message. Changes stay if the server redraws the area |
 | Water / lava buckets | Pour (liquid flows, makes stone and obsidian where they meet) and scoop sources back up |
 | Food | Hold right click to eat and refill hunger |
 | Potions / milk | Hold to drink. Every potion works: its real effects, levels and durations are read from the item (vanilla and modded). Milk clears all effects. See *Potion effects* below |
@@ -243,7 +240,7 @@ Open it with `F10` while in freecam.
 | Hand | Show or hide your first-person hand in freecam (always shown when reanimated) |
 | Death marker | Show or hide the red beam and distance that point to where you died |
 | Items timer | Show the 5 minute countdown until your dropped items despawn, and whether their chunk is loaded (off by default) |
-| Spectate and name box | Follow a named player (freecam only) |
+| Spectate, name box and List | Type a player's name (the start is enough) or pick from the List button, then follow them (freecam only) |
 | View lost items | Open the lost-items screen |
 | Key buttons | Rebind the menu key, lost-items key and return-to-death-screen key (click, then press a key; `Esc` cancels) |
 | Reset keybinds | Restore the default keys |
@@ -301,10 +298,52 @@ The finished jar is in `build/libs`.
 
 **1.13.x**
 - 1.13.115: the written PvP analysis screen is removed; the death replay is the only feature (its on-screen PvP read-out stays). F10 now has a single Death replay button.
+- 1.13.207: Second Chance inventory: the vanilla container screen's own self-close (it closes when it thinks the player is dead) is now blocked directly while DeathCam's inventory is open, instead of relying on the alive check alone.
+- 1.13.206: Inventory diagnostics: the close message skips the probe's own frames and names the real caller.
+- 1.13.205: Fixed: opening the inventory in Rematch made the killer copy vanish (the game was told the player was no longer dying, so the mod ended the fight and Second Chance). That override is removed; the inventory still counts the player as alive.
+- 1.13.204: Second Chance: a spear no longer drops out of sight in first person after a jab; the hand keeps a spear fully raised instead of the long attack-recharge dip (which lowered it below the screen for the whole recharge).
+- 1.13.203: Second Chance ghost body: the body now turns like vanilla's player model. It swings toward the direction you are moving (so strafing and walking backwards show the angled body), the head can turn up to 75 degrees from it, and it follows your look when you attack, instead of being locked to the camera yaw.
+- 1.13.202: Second Chance inventory: when the game closes the inventory screen, the on-screen message now also names the code that closed it (and the full trace goes to the log), to find the cause.
+- 1.13.201: Second Chance: the Invisibility potion now really hides the ghost body (the per-tick refresh that forced it visible no longer overrides it, and its glow outline is off while invisible).
+- 1.13.200: Second Chance: dropped items are now destroyed when they touch lava even while floating on its surface (the old check only looked at the block the item's centre was in, and items bob just above the lava).
+- 1.13.199: Second Chance inventory: the vanilla inventory screen is no longer closed by the game when the dead player is checked. isAlive is now covered on both Entity and LivingEntity, isDeadOrDying is covered while it is open, and the screen is recognised by any class name containing Inventory.
+- 1.13.198: Maps: switching between two different maps (same item, different map) now lowers and swaps the hand like vanilla, so the right map image shows without going through an empty slot; the shown stack also stays up to date while the item stays the same.
+- 1.13.197: Second Chance: ender pearls have vanilla's 1 second cooldown between throws (the mod's own timer; the hotbar sweep is not shown).
+- 1.13.196: Rematch copy: it no longer blows itself up with its own crystals. In the latest recordings two of three copy deaths were its own crystal going off 1-2 blocks from it (43 damage to itself after its totem popped). It now estimates the blast damage at its own position, only places a crystal when it would stay at least 4.5 blocks from it, and only detonates when it would survive the blast (otherwise it picks the crystal back up and waits longer).
+- 1.13.195: Second Chance: holding right click on a door, trapdoor or fence gate keeps toggling it every 4 ticks, like vanilla, and a block in your hand is no longer placed against it meanwhile.
+- 1.13.194: Item frames work locally in Second Chance / Rematch: right click puts the item you hold into an empty frame (uses one up) or rotates the item in a full one, left click takes the item out (it drops), and left click on an empty frame breaks it and drops the frame.
+- 1.13.193: Breaking a flower pot with a plant in it drops the pot and the plant.
+- 1.13.192: Note blocks work like vanilla in Second Chance / Rematch: right click raises the note by one (wraps after 24) and plays it with the block under it as the instrument, left click plays it without changing it, with the note particle; the block needs air above it. The sign editor is now vanilla's own screen (the game's real sign and hanging sign editors, front or back by where you stand), falling back to the old simple one only if it cannot open.
+- 1.13.191: Beds break as one: breaking either half removes both and gives exactly one bed, like vanilla.
+- 1.13.190: Ender chests: the contents you last saw are remembered (one per server, kept until you close the game, even after you leave the server) and shown in Second Chance and Rematch when you right click ANY ender chest, since they all share one inventory.
+- 1.13.189: Second Chance: holding right click with a spear now plays the spear's own charge / joust animation (first person and third person), like vanilla.
+- 1.13.188: Second Chance / Rematch: pressing the inventory key now always says what happened on screen when the inventory does not open (not in Second Chance yet, gear not given yet, key also set as the return key, opened but closed by the game, or the exact error), so the cause can be found.
+- 1.13.187: Spectating: the experience bar is drawn with the game's own bar sprite (the same bar as vanilla) instead of a hand-drawn grey one.
+- 1.13.186: Spectating: the first-person hand now plays the spectated player's own sword swing (the mod's own swing was overriding it).
+- 1.13.185: Spectating: the 'n/total' player counter is gone.
+- 1.13.184: Freecam: the hand no longer keeps the item you were holding (or your off hand item) when you died; plain freecam shows an empty hand. Reanimate, Second Chance and spectating are unchanged.
+- 1.13.183: Second Chance: picking up water or lava no longer clears everything at once; the flow now recedes from its far ends back toward the source at vanilla speed (water every 5 ticks, lava every 30). Breaking one half of tall grass, flowers or other two-block plants now always removes the whole plant.
+- 1.13.182: Second Chance / ghost: water and lava physics are now vanilla. Water sinking is 4x slower (0.005 gravity, not 0.02), the +-0.3 vertical speed clamp is gone, sprint-swimming uses vanilla's look-pitch steering and drag (0.9, Dolphin's Grace 0.96, vertical 0.8) instead of a custom blend, and shallow lava (below the knees) uses vanilla's lighter drag instead of full deep-lava drag.
+- 1.13.181: Second Chance: after drinking, the empty bottle (or bucket) now takes the drunk potion's own hotbar slot on the player and the ghost body at once, so no empty or half-removed stack is left to flicker.
+- 1.13.180: Second Chance: spear jab (and other item-specific swings) now animate in first person while walking; the hand uses the ghost body's own swing, which has the item's real swing length, and the player's swing state is mirrored for that frame.
+- 1.13.179: Second Chance on its own (no killer to fight) no longer shows the Rematch score at the top of the screen.
+- 1.13.178: Second Chance: right click (or Shift+right click) no longer drops a decoration copy of ordinary items on the ground; only things that really place as an entity (end crystals, boats, armor stands...) still do. Drinking a potion or milk now refreshes the hotbar snapshot at once, to stop the hotbar glitch after the bottle is handed back.
+- 1.13.177: Fix: pressing E in Second Chance / Rematch did nothing. Vanilla closes an inventory screen on the same tick when its player is dead, so DeathCam now makes the dead player count as alive while that inventory is open. If the screen cannot be created you now get a message instead of silence.
+- 1.13.176: Rematch Extreme and High: swings are no longer held back while the copy is up to 2.3 blocks above you (a jump or a block under it; it used to need under 1.6), and Extreme waits less for a falling crit. Recorded Extreme fights showed it standing in reach with a full swing ready about half the time.
+- 1.13.175: Rematch: the Rematch score (wins - losses) now resets when you leave Second Chance or the death screen comes back, instead of carrying into the next rematch.
+- 1.13.174: Second Chance / Rematch: the full vanilla inventory (E) is back, local only (clicks never reach the server). The return-to-death-screen key is now R by default (moved once for existing installs; unbind it for the old E behaviour). Placed crystals are hit like vanilla: crosshair pick, 3 block reach, exact hitbox, no hits through walls, quick taps always count.
+- 1.13.173: spectate upgrades – if the player you follow dies or leaves range you switch to the nearest other player instead of dropping to freecam; the HUD shows their armor with durability, health, the nearest other player and its distance, and your place in the list (2/5); the player list is sorted nearest first with distance and health.
+- 1.13.172: Rematch AI practice-bot techniques – W-tap/S-tap after hits (levels 1-3) and aim awareness: from High up it dodges (flips its strafe) after a reaction delay when your crosshair sits on it.
+- 1.13.171: Rematch copies (and mob killers) now swim: in water they float, swim up toward you, move at water speed and climb out over the edge, instead of walking on land physics.
+- 1.13.170: Extreme is now much harder: near-perfect aim (about 2 degrees of drift, one tick of reaction lag, fast turning), almost no misses, every swing timed to the full charge, crits whenever it jumps for them, no backing off, and it starts fighting after 1 second instead of 2. High and below are unchanged.
+- 1.13.169: fixed the "0 health" bug: a health bar (yours or a copy's) with less than half a heart left showed empty although you were alive; it now rounds up like vanilla. Rematch copies crit less (60% of their hits were crits in the recordings, real players about 25%).
+- 1.13.168: Rematch copies that fight with crystals now mostly work their crystals instead of swinging between them (recorded crystal fights have almost no melee). The data recorder logs the copy's own swings, hits, misses and crystals (ai_* events).
+- 1.13.167: Rematch aim humanised from your rematch recording: the copy tracked you within 1-8 degrees (real players: 15-50) and landed every swing on Extreme. Its aim now drifts a few degrees, so some swings miss on their own; the extra miss chance was lowered to compensate.
+- 1.13.166: Rematch AI tuned from 5 recorded player fights: it now misses like a real player (about half of swings land; a miss is a visible swing that does nothing), crits on about a quarter of hits instead of nearly every swing, jump-resets rarely, blocks for shorter bursts, and sometimes gives ground to 3.5-5.5 blocks before rushing back in. Harder levels miss less.
 - 1.13.165: fixed "Stream closed" when making a Discord GIF or trimming a clip after opening Get link (or any other screen) from the player: leaving the player closed the clip file that Trim and GIF were still reading. They now open their own copy of the file, and the player reopens its file when you come back.
 - 1.13.164: removed "Clip ends on your killer" (the camera that followed your killer after your death) and its setting.
 - 1.13.163: the Extras button is now just called "Extras" (with its arrow), and every Rematch button (difficulty and Rematch) plus Practice sit under it, indented, only while it is open.
-- 1.13.162: the F10 menu's player buttons are together at the bottom: Spectate, the player picker, then **Extras (Rematch, Practice)**, which now has a little arrow (right when closed, down when open) and opens Rematch difficulty, Rematch and Practice right under it.
+- 1.13.162: the F10 menu's player buttons are together at the bottom: Spectate, the player picker, then Extras (Rematch, Practice), which now has a little arrow (right when closed, down when open) and opens Rematch difficulty, Rematch and Practice right under it.
 - 1.13.161: mass delete: a Select button in the Clips list lets you tick several clips (or Select all) and delete them together after one confirmation. Single delete now also removes the clip's .mp4 when its name was changed by the list's date format.
 - 1.13.160: fixed two build errors: a lambda in the clip recorder used a variable that was not final, and the rematch arrow was created through an EntityType constant that does not exist in this game version (it is now looked up by its id).
 - 1.13.159: Clipping no longer freezes the game: capture capped at 30 fps, buffers reused (far less garbage), encoder drops frames when behind, smaller clip memory (160 MB), JPEG quality 0.75.
@@ -360,7 +399,7 @@ The finished jar is in `build/libs`.
 - 1.13.108: Lost items menu: also shows what killed you (the server's death message, e.g. "was slain by X using [Sword]") and what the killer was holding.
 - 1.13.107: death replay: a top-down replay of the last 20 seconds before you died (positions, facing, health, held items, swings, end crystals, damage moments), with play / pause, speed, scrubbing, zoom and panning. Death screen button and an unbound key.
 - 1.13.106: first-death tips: the first time you ever die, the death screen shows a short note on Freecam, F10, the player-switch keys and Lost items. It is shown once.
-- 1.13.105: death coordinates: **Copy coords** and **Coords to chat** buttons on the death screen, plus an unbound "Copy Death Coordinates" key (Controls). "Coords to chat" opens chat with "I died at X Y Z (dimension)" typed in once you respawn.
+- 1.13.105: death coordinates: Copy coords and Coords to chat buttons on the death screen, plus an unbound "Copy Death Coordinates" key (Controls). "Coords to chat" opens chat with "I died at X Y Z (dimension)" typed in once you respawn.
 - 1.13.104: spectating: the spectated player's health is shown as hearts above the hotbar, like vanilla.
 - 1.13.103: spectating: previous / next player keys (`[` and `]`) with arrows shown on either side of the hotbar.
 - 1.13.102: spectating: the Spectate name box is now a player list (pick from everyone loaded nearby).
