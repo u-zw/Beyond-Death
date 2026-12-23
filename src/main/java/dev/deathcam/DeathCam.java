@@ -74,8 +74,6 @@ public class DeathCam implements ClientModInitializer {
     private static double movedSpeed;                    // measured movement for the HUD readout
     private static KeyMapping menuKey;
     private static KeyMapping lostItemsKey;
-    private static KeyMapping deathMapKey; // unbound by default
-    public static KeyMapping deathMapKey() { return deathMapKey; }
     private static KeyMapping prevPlayerKey, nextPlayerKey; // spectating: previous / next player
     public static KeyMapping prevPlayerKey() { return prevPlayerKey; }
     public static KeyMapping nextPlayerKey() { return nextPlayerKey; }
@@ -1025,8 +1023,6 @@ public class DeathCam implements ClientModInitializer {
                 "key.deathcam.lost_items", InputConstants.KEY_F12, Category.MISC));
         // "Back to the death screen". Left unbound it simply follows the vanilla inventory key (E unless you changed it),
         // exactly like before. Binding it to its own key avoids two actions sharing one key.
-        deathMapKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.deathcam.death_map", InputConstants.UNKNOWN.getValue(), Category.MISC));
         returnKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.deathcam.return_to_death", InputConstants.KEY_R, Category.MISC));
         prevPlayerKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
@@ -3594,6 +3590,15 @@ public class DeathCam implements ClientModInitializer {
 
     private static boolean invGuard(Minecraft mc, LocalPlayer o) {
         ItemUi.tickSignFallback(mc);
+        if (o == null || camera == null) {
+            // You are alive (or the mod is idle): the game's own inventory screen is none of our business. Without this, opening
+            // your inventory while alive marked it as "local only" and every inventory click stayed on your computer.
+            if (invWasOpen && o != null) { try { InvCrafting.closed(mc, o); } catch (RuntimeException ignored) { } }
+            invWasOpen = false;
+            invCooldown = 0;
+            invOpenCheck = 0;
+            return false;
+        }
         if (invOpenCheck > 0) { // did the game keep the screen we just opened?
             invOpenCheck = 0;
             if (!isInvScreen(mc)) invNote(mc, "the game closed it right away (now: " + (mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getSimpleName()) + ")");
@@ -3656,6 +3661,7 @@ public class DeathCam implements ClientModInitializer {
 
     /** Inventory clicks while dead stay on your computer: the server never gets container packets from a dead player. */
     public static boolean keepContainerLocal(net.minecraft.network.protocol.Packet<?> packet) {
+        if (camera == null || owner == null) return false; // alive: every packet goes to the server as normal
         if (!invWasOpen && invCooldown <= 0) return false;
         String n = packet.getClass().getSimpleName();
         return n.startsWith("ServerboundContainer") || n.startsWith("ServerboundPlaceRecipe") || n.startsWith("ServerboundRecipeBook");
@@ -4803,7 +4809,6 @@ public class DeathCam implements ClientModInitializer {
         endOwnerUse(); // never let the real player stay in the using pose between frames
         endSpectatorMirror(); // ...or holding a spectated player's item, even if a frame failed half way
         LostItems.tick(mc);
-        DeathLog.tick(mc);
 
         // back among the living (or left the world): the next death screen is a normal one again
         if (diedAgain && (mc.player == null || !mc.player.isDeadOrDying())) diedAgain = false;
@@ -4824,15 +4829,6 @@ public class DeathCam implements ClientModInitializer {
                 mc.gui.setScreen(new LostItemsScreen(null));
             } else if (mc.gui.screen() instanceof LostItemsScreen lost) {
                 lost.onClose();
-            }
-        }
-
-        // Death map key (unbound by default): opens the death history; pressing it again closes it.
-        while (deathMapKey.consumeClick()) {
-            if (mc.player != null && mc.gui.screen() == null) {
-                mc.gui.setScreen(new DeathMapScreen(null));
-            } else if (mc.gui.screen() instanceof DeathMapScreen dm) {
-                dm.onClose();
             }
         }
 

@@ -329,7 +329,6 @@ public final class DeathCamSettingsScreen extends Screen {
             resetKey(DeathCam.lostItemsKey());
             resetKey(DeathCam.returnKey());
             resetKey(DeathCam.copyCoordsKey());
-            resetKey(DeathCam.deathMapKey());
             resetKey(Orbit.key());
             KeyMapping.resetMapping();
             Minecraft.getInstance().options.save();

@@ -4,7 +4,7 @@
 
 When you die, Beyond Death lets you fly around the spot where it happened, shows exactly what you lost, and can give you a temporary extra life to fight your killer again or fetch your things back.
 
-> **Version:** 1.13.250 · **Minecraft:** 26.2 · **Loader:** Fabric 0.19.5+ · **Fabric API:** 0.160.0+26.2 · **Java:** 25 · **License:** MIT
+> **Version:** 1.13.253 · **Minecraft:** 26.2 · **Loader:** Fabric 0.19.5+ · **Fabric API:** 0.160.0+26.2 · **Java:** 25 · **License:** MIT
 
 Beyond Death is **client-side only**. Nothing is installed on the server, other players cannot see anything it does, and it gives you no advantage: everything happens on your own screen.
 
@@ -44,7 +44,6 @@ You stay dead on the server the whole time; each mode builds on the one before.
 | `Q` / `Ctrl+Q` | Drop one item / the whole stack |
 | `F10` | Beyond Death menu |
 | `F12` | Lost items screen |
-| (no key by default) | Death map |
 | `R` | Return to the death screen (rebindable) |
 | `[` / `]` | Previous / next player while spectating |
 | `F5` | Third person, to see your ghost body |
@@ -61,7 +60,6 @@ The menu, lost-items, return, copy-coordinates and orbit keys can be set in the 
 
 ## Death tools
 - **Lost items:** while alive the mod remembers your inventory and XP. After dying, open the Lost items screen (death screen, `F12` or the menu) to see what you carried. The record lasts until your next death or until you leave the world.
-- **Death map:** a small map and list of where you died in this world or server (last 20 shown, newest first, north up, you are the white cross), with how far away each is and what killed you. Click a row to copy its coordinates. Open it from the Lost items screen or bind a key in Controls. The history is saved in `config/deathcam-deaths.txt` on your computer only; "Clear history" or deleting the file forgets it.
 - **Death coordinates:** the death screen has a Copy coords button; the optional key does the same.
 - **Death marker and items timer:** a beam to your body, and the 5 minute countdown until your drops despawn.
 
@@ -148,6 +146,9 @@ The jar is in `build/libs`.
 ## Changelog
 Recent versions are listed below; older changes are summarised underneath.
 
+- 1.13.253: Removed the Death map. The mod no longer writes deathcam-deaths.txt; you can delete that file from your config folder.
+- 1.13.252: Important fix: opening your inventory while alive no longer keeps inventory clicks on your computer. Before, the server never heard about items you moved, so on servers your tool could vanish back into the hotbar and blocks would not break. The mod now does nothing to the inventory unless you are dead.
+- 1.13.251: The jar is now named beyond-death-<version>.jar. The internal mod id stays deathcam, so settings and saved data carry over. Delete the old deathcam-*.jar from your mods folder when you update.
 - 1.13.250: One Kits button instead of two; inside the kit list a switch next to Kit builder chooses whether you are picking and building the killer's kit or your own.
 - 1.13.249: Fixed the F10 Players tab collapsing into one button on a window too small for all its rows: it now splits into two columns (or squeezes) instead.
 - 1.13.248: F10 Camera tab: Second Chance is back directly under Walk as a ghost, with Orbit below it.

@@ -43,10 +43,8 @@ public final class LostItemsScreen extends Screen {
 		for (int col = 0; col < 9; col++) slots.add(new Slot(col, left + col * 18, hotbarY));
 
 		panelBottom = hotbarY + 18 + 24 + causeLines().size() * 11 + 4;
-		this.addRenderableWidget(Button.builder(Component.literal("Death map"), b -> Minecraft.getInstance().gui.setScreen(new DeathMapScreen(this)))
-				.bounds(this.width / 2 - 102, panelBottom + 6, 100, 20).build());
 		this.addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
-				.bounds(this.width / 2 + 2, panelBottom + 6, 100, 20).build());
+				.bounds(this.width / 2 - 50, panelBottom + 6, 100, 20).build());
 	}
 
 	/** What killed you (the server's death message, word-wrapped to the panel) and what the killer held. */
