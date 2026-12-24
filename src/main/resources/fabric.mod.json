@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "deathcam",
+  "version": "${version}",
+  "name": "Beyond Death",
+  "description": "Ghost mode, freecam and killer rematches after you die. Client-side only.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.deathcam.DeathCam"], "modmenu": ["dev.deathcam.DeathCamModMenu"] },
+  "mixins": ["deathcam.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
