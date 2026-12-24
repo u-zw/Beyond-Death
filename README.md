@@ -8,7 +8,7 @@ When you die, Beyond Death lets you fly around the spot where it happened, shows
 
 Beyond Death is **client-side only**. Nothing is installed on the server, other players cannot see anything it does, and it gives you no advantage: everything happens on your own screen.
 
-To download, you can go to https://authors.curseforge.com/#/projects/1827162/files, or the modrinth page which is still under review.
+To download, you can go to https://www.curseforge.com/minecraft/mc-mods/beyonddeath or the modrinth page which is still under review.
 ## Contents
 [Installation](#installation) · [Quick start](#quick-start) · [Modes](#modes) · [Controls](#controls) · [Freecam](#freecam) · [Rematch](#rematch) · [Second Chance](#second-chance) · [Settings menu](#settings-menu) · [Compatibility](#compatibility) · [Limitations](#limitations) · [FAQ](#faq) · [Building](#building-from-source) · [Changelog](#changelog)
 
